@@ -38,12 +38,12 @@ export default {
           dark: 'var(--glass-dark)',
           border: 'var(--glass-border)',
         },
-        text: {
-          primary: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
-          inverse: 'var(--text-inverse)',
-        }
+      },
+      textColor: {
+        primary: 'var(--text-primary)',
+        secondary: 'var(--text-secondary)',
+        muted: 'var(--text-muted)',
+        inverse: 'var(--text-inverse)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
