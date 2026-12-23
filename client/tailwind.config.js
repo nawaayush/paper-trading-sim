@@ -37,6 +37,12 @@ export default {
           light: 'var(--glass-light)',
           dark: 'var(--glass-dark)',
           border: 'var(--glass-border)',
+        },
+        text: {
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          inverse: 'var(--text-inverse)',
         }
       },
       fontFamily: {
