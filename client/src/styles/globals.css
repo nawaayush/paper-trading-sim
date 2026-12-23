@@ -316,7 +316,7 @@ body {
 }
 
 .table tbody tr {
-  @apply hover:bg-surface-100/50 dark:hover:bg-surface-900/50;
+  @apply hover:bg-surface-100 dark:hover:bg-surface-900;
 }
 
 /* Badge styles */
