@@ -2,7 +2,7 @@
  * API Service - Client-side API wrapper
  * Calls the backend API (Render in production, localhost in dev).
  */
-const BASE_URL = import.meta.env.VITE_API_URL || '/api'
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://paper-trading-backend.onrender.com/api'
 
 class ApiError extends Error {
   constructor(message, status, data) {
