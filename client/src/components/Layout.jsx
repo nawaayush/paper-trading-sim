@@ -79,8 +79,8 @@ export default function Layout() {
                 <TrendingUp className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="font-bold text-text-primary dark:text-text-primary">PaperTrade</h1>
-                <p className="text-xs text-text-muted">Simulator</p>
+                <h1 className="font-bold text-primary dark:text-primary">PaperTrade</h1>
+                <p className="text-xs text-muted">Simulator</p>
               </div>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function Layout() {
                   `flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                     isActive
                       ? 'bg-accent-50 dark:bg-accent-900/20 text-accent-600 dark:text-accent-400 font-medium'
-                      : 'text-text-secondary hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-text-primary'
+                      : 'text-secondary hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-primary'
                   }`
                 }
               >
@@ -120,11 +120,11 @@ export default function Layout() {
           <div className="p-4 border-t border-surface-200 dark:border-surface-800">
             <div className="bg-surface-100 dark:bg-surface-800 rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-medium text-text-muted uppercase tracking-wider">Ambient</span>
+                <span className="text-xs font-medium text-muted uppercase tracking-wider">Ambient</span>
                 <button
                   onClick={togglePlay}
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                    isPlaying ? 'bg-accent-500 text-white' : 'bg-surface-200 dark:bg-surface-700 text-text-secondary'
+                    isPlaying ? 'bg-accent-500 text-white' : 'bg-surface-200 dark:bg-surface-700 text-secondary'
                   }`}
                 >
                   {isPlaying ? (
@@ -143,7 +143,7 @@ export default function Layout() {
               <select
                 value={currentPreset}
                 onChange={(e) => setPreset(e.target.value)}
-                className="w-full text-sm bg-white dark:bg-surface-700 border border-surface-300 dark:border-surface-600 rounded-lg px-3 py-2 text-text-primary"
+                className="w-full text-sm bg-white dark:bg-surface-700 border border-surface-300 dark:border-surface-600 rounded-lg px-3 py-2 text-primary"
               >
                 {presets.map(p => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -151,7 +151,7 @@ export default function Layout() {
               </select>
 
               <div className="mt-3 flex items-center gap-3">
-                <svg className="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                 </svg>
                 <input
@@ -174,8 +174,8 @@ export default function Layout() {
                 D
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-text-primary truncate">Demo User</p>
-                <p className="text-xs text-text-muted truncate">demo@papertrading.app</p>
+                <p className="text-sm font-medium text-primary truncate">Demo User</p>
+                <p className="text-xs text-muted truncate">demo@papertrading.app</p>
               </div>
             </div>
           </div>
@@ -197,14 +197,14 @@ export default function Layout() {
 
               {/* Search */}
               <div className="relative hidden md:block">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
                 <input
                   type="text"
                   placeholder="Search stocks, orders... (/)"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={handleSearch}
-                  className="w-64 pl-10 pr-4 py-2 bg-surface-100 dark:bg-surface-800 border border-surface-300 dark:border-surface-700 rounded-lg text-sm text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500"
+                  className="w-64 pl-10 pr-4 py-2 bg-surface-100 dark:bg-surface-800 border border-surface-300 dark:border-surface-700 rounded-lg text-sm text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500"
                 />
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function Layout() {
                       <div className="space-y-4">
                         {/* Theme mode */}
                         <div>
-                          <label className="text-xs font-medium text-text-muted uppercase tracking-wider mb-2 block">Theme</label>
+                          <label className="text-xs font-medium text-muted uppercase tracking-wider mb-2 block">Theme</label>
                           <div className="grid grid-cols-3 gap-2">
                             {['light', 'dark', 'system'].map((t) => (
                               <button
@@ -240,7 +240,7 @@ export default function Layout() {
                                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                                   theme === t
                                     ? 'bg-accent-500 text-white'
-                                    : 'bg-surface-100 dark:bg-surface-800 text-text-secondary hover:bg-surface-200 dark:hover:bg-surface-700'
+                                    : 'bg-surface-100 dark:bg-surface-800 text-secondary hover:bg-surface-200 dark:hover:bg-surface-700'
                                 }`}
                               >
                                 {t === 'light' && <Sun className="w-4 h-4 mx-auto" />}
@@ -253,7 +253,7 @@ export default function Layout() {
 
                         {/* Accent color */}
                         <div>
-                          <label className="text-xs font-medium text-text-muted uppercase tracking-wider mb-2 block">Accent</label>
+                          <label className="text-xs font-medium text-muted uppercase tracking-wider mb-2 block">Accent</label>
                           <div className="flex gap-2">
                             {accents.map((a) => (
                               <button
@@ -270,10 +270,10 @@ export default function Layout() {
 
                         {/* Density */}
                         <div>
-                          <label className="text-xs font-medium text-text-muted uppercase tracking-wider mb-2 block">Density</label>
+                          <label className="text-xs font-medium text-muted uppercase tracking-wider mb-2 block">Density</label>
                           <button
                             onClick={cycleDensity}
-                            className="w-full px-3 py-2 bg-surface-100 dark:bg-surface-800 rounded-lg text-sm text-text-primary hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
+                            className="w-full px-3 py-2 bg-surface-100 dark:bg-surface-800 rounded-lg text-sm text-primary hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
                           >
                             Toggle density
                           </button>
@@ -296,7 +296,7 @@ export default function Layout() {
                 className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                   isPlaying
                     ? 'bg-accent-500/10 text-accent-600 dark:text-accent-400'
-                    : 'bg-surface-100 dark:bg-surface-800 text-text-secondary'
+                    : 'bg-surface-100 dark:bg-surface-800 text-secondary'
                 }`}
               >
                 {isPlaying ? (

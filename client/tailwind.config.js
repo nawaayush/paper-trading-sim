@@ -38,6 +38,13 @@ export default {
           dark: 'var(--glass-dark)',
           border: 'var(--glass-border)',
         },
+        // Semantic aliases for content
+        content: {
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          inverse: 'var(--text-inverse)',
+        }
       },
       textColor: {
         primary: 'var(--text-primary)',

@@ -253,7 +253,7 @@ body {
 
 /* Input styles */
 .input-field {
-  @apply w-full px-4 py-2.5 bg-surface-100 dark:bg-surface-800 border border-surface-300 dark:border-surface-700 rounded-lg text-primary placeholder-text-muted transition-all duration-200;
+  @apply w-full px-4 py-2.5 bg-surface-100 dark:bg-surface-800 border border-surface-300 dark:border-surface-700 rounded-lg text-primary placeholder:text-muted transition-all duration-200;
   @apply focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none;
 }
 
@@ -304,7 +304,7 @@ body {
 }
 
 .table th {
-  @apply px-4 py-3 text-left text-text-muted font-medium text-xs uppercase tracking-wider bg-surface-100 dark:bg-surface-900 border-b border-surface-200 dark:border-surface-800;
+  @apply px-4 py-3 text-left text-muted font-medium text-xs uppercase tracking-wider bg-surface-100 dark:bg-surface-900 border-b border-surface-200 dark:border-surface-800;
 }
 
 .table td {
@@ -380,7 +380,7 @@ body {
 }
 
 .kpi-label {
-  @apply text-sm font-medium text-text-muted uppercase tracking-wider;
+  @apply text-sm font-medium text-muted uppercase tracking-wider;
 }
 
 /* Loading shimmer */

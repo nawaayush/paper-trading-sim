@@ -18,7 +18,7 @@ export default function LoadingScreen() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="text-text-secondary font-medium"
+          className="text-secondary font-medium"
         >
           Loading Paper Trading Simulator...
         </motion.p>

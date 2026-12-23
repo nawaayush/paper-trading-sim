@@ -38,8 +38,8 @@ export function Dashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-text-primary">Dashboard</h1>
-          <p className="text-text-muted mt-1">Welcome back, Demo User</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-primary">Dashboard</h1>
+          <p className="text-muted mt-1">Welcome back, Demo User</p>
         </div>
         <div className="flex items-center gap-3">
           <div className={`px-3 py-1.5 rounded-full text-sm font-medium ${
@@ -90,10 +90,10 @@ export function Dashboard() {
         {/* Equity Curve */}
         <div className="lg:col-span-2 card">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-text-primary">Equity Curve</h2>
+            <h2 className="text-lg font-semibold text-primary">Equity Curve</h2>
             <div className="flex gap-2">
               {['1W', '1M', '3M', '1Y'].map(tf => (
-                <button key={tf} className="px-3 py-1 text-sm rounded-lg bg-surface-100 dark:bg-surface-800 text-text-secondary hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors">
+                <button key={tf} className="px-3 py-1 text-sm rounded-lg bg-surface-100 dark:bg-surface-800 text-secondary hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors">
                   {tf}
                 </button>
               ))}
@@ -127,7 +127,7 @@ export function Dashboard() {
 
         {/* Allocation Donut */}
         <div className="card">
-          <h2 className="text-lg font-semibold text-text-primary mb-6">Allocation</h2>
+          <h2 className="text-lg font-semibold text-primary mb-6">Allocation</h2>
           <div className="relative w-48 h-48 mx-auto">
             <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
               {allocation.reduce((acc, item, i) => {
@@ -153,8 +153,8 @@ export function Dashboard() {
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <p className="text-xs text-text-muted">Total</p>
-                <p className="text-lg font-bold text-text-primary tabular-nums">
+                <p className="text-xs text-muted">Total</p>
+                <p className="text-lg font-bold text-primary tabular-nums">
                   {formatPrice(portfolio.currentValue + cash, { compact: true })}
                 </p>
               </div>
@@ -165,9 +165,9 @@ export function Dashboard() {
               <div key={item.name} className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                  <span className="text-text-secondary">{item.name}</span>
+                  <span className="text-secondary">{item.name}</span>
                 </div>
-                <span className="font-medium text-text-primary tabular-nums">{formatPrice(item.value, { compact: true })}</span>
+                <span className="font-medium text-primary tabular-nums">{formatPrice(item.value, { compact: true })}</span>
               </div>
             ))}
           </div>
@@ -177,11 +177,11 @@ export function Dashboard() {
       {/* Holdings preview */}
       <div className="card">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-text-primary">Top Holdings</h2>
+          <h2 className="text-lg font-semibold text-primary">Top Holdings</h2>
           <a href="/portfolio" className="text-sm text-accent-600 dark:text-accent-400 hover:underline">View all</a>
         </div>
         {holdings.length === 0 ? (
-          <div className="text-center py-8 text-text-muted">
+          <div className="text-center py-8 text-muted">
             <Activity className="w-12 h-12 mx-auto mb-3 opacity-50" />
             <p>No holdings yet. Start trading to build your portfolio.</p>
           </div>
@@ -225,8 +225,8 @@ export function Dashboard() {
             animate={{ opacity: 1, scale: 1 }}
             className="bg-white dark:bg-surface-900 rounded-xl p-6 max-w-md w-full"
           >
-            <h3 className="text-lg font-semibold text-text-primary mb-2">Reset Demo Wallet?</h3>
-            <p className="text-text-secondary mb-6">
+            <h3 className="text-lg font-semibold text-primary mb-2">Reset Demo Wallet?</h3>
+            <p className="text-secondary mb-6">
               This will clear all holdings, orders, trades, and reset cash to ₹1,00,000. This action cannot be undone.
             </p>
             <div className="flex gap-3 justify-end">
@@ -262,10 +262,10 @@ function KPICard({ title, value, change, icon, color }) {
       className="card"
     >
       <div className="flex items-center justify-between mb-3">
-        <span className="text-sm font-medium text-text-muted">{title}</span>
+        <span className="text-sm font-medium text-muted">{title}</span>
         <div className={`p-2 rounded-lg ${colorClasses[color]}`}>{icon}</div>
       </div>
-      <p className="text-2xl font-bold text-text-primary tabular-nums">{value}</p>
+      <p className="text-2xl font-bold text-primary tabular-nums">{value}</p>
       {change !== undefined && (
         <div className={`flex items-center gap-1 mt-1 text-sm ${change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
           {change >= 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
