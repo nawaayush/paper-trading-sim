@@ -1,12 +1,8 @@
 /**
  * API Service - Client-side API wrapper
- * In production, this would call the backend. For now, it's a mock that simulates API calls.
+ * Calls the backend API (Render in production, localhost in dev).
  */
-
-const BASE_URL = '/api'
-
-// Simulated network delay
-const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
+const BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
 class ApiError extends Error {
   constructor(message, status, data) {
@@ -32,23 +28,18 @@ async function request(endpoint, options = {}) {
   }
 
   try {
-    // In development, simulate API calls
-    await delay()
+    const response = await fetch(url, config)
+    const data = await response.json()
 
-    // Mock responses based on endpoint
-    if (endpoint === '/market/quotes') {
-      return { success: true, data: {} }
+    if (!response.ok) {
+      throw new ApiError(
+        data?.error || data?.message || 'Request failed',
+        response.status,
+        data
+      )
     }
 
-    if (endpoint === '/portfolio/summary') {
-      return { success: true, data: {} }
-    }
-
-    if (endpoint === '/finance/summary') {
-      return { success: true, data: {} }
-    }
-
-    return { success: true, data: null }
+    return data
   } catch (error) {
     if (error instanceof ApiError) throw error
     throw new ApiError('Network error', 0, null)
